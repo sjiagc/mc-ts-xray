@@ -9,4 +9,15 @@ pluginManagement {
     }
 }
 
-include("common", "neoforge", "fabric")
+include("common", "neoforge")
+
+// Fabric is opt-in: set build_fabric=true via -Pbuild_fabric=true, gradle.properties or local.properties.
+def localProperties = new Properties()
+def localPropertiesFile = file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def buildFabric = providers.gradleProperty("build_fabric").getOrNull() ?: localProperties.getProperty("build_fabric", "false")
+if (buildFabric.toBoolean()) {
+    include("fabric")
+}

@@ -16,11 +16,7 @@ jobs:
           java-version: '25'
           cache: 'gradle'
           distribution: 'microsoft'
-      - name: Publish & Release to Curse
-        env:
-          SAPS_TOKEN: ${{ secrets.SAPS_TOKEN }}
-          CURSE_DEPLOY_TOKEN: ${{ secrets.CURSE_DEPLOY_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build & Publish
         run: |
           chmod +x ./gradlew
-          ./gradlew build publish publishMods --stacktrace --no-daemon
+          ./gradlew build publish --stacktrace --no-daemon
